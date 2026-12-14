@@ -1,0 +1,77 @@
+modules:
+  jira:issuePanel:
+    - key: readycheck-issue-panel
+      resource: issue-ui
+      resolver:
+        function: resolver
+      render: native
+      title: ReadyCheck
+      icon: https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/2705.png
+  jira:projectPage:
+    - key: readycheck-project-page
+      resource: project-ui
+      resolver:
+        function: resolver
+      render: native
+      title: ReadyCheck board
+  rovo:agent:
+    - key: readycheck-agent
+      name: ReadyCheck
+      description: Tells you which Jira issues are not ready to start, why, and how to fix them.
+      prompt: >
+        You are ReadyCheck, a definition-of-ready coach for software teams.
+        When the user asks about a single issue, call check-issue-readiness with its key.
+        When the user asks about a project, sprint or backlog, call check-project-readiness with the project key.
+        Always report the readiness score out of 100, the verdict (Ready, Almost ready, Not ready),
+        and the top missing items as a short checklist. Suggest concrete wording for missing
+        acceptance criteria using Given/When/Then. Never invent issue data that the actions did not return.
+      conversationStarters:
+        - Which issues in my project are not ready to start?
+        - Is this issue ready for the sprint?
+        - Write acceptance criteria for this issue
+      actions:
+        - check-issue-readiness
+        - check-project-readiness
+  action:
+    - key: check-issue-readiness
+      name: Check issue readiness
+      function: checkIssueAction
+      actionVerb: GET
+      description: Scores one Jira issue against the definition of ready and lists what is missing.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example KAN-12.
+    - key: check-project-readiness
+      name: Check project readiness
+      function: checkProjectAction
+      actionVerb: GET
+      description: Scores all open issues in a Jira project and returns the least ready ones first.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example KAN.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: checkIssueAction
+      handler: index.checkIssueAction
+    - key: checkProjectAction
+      handler: index.checkProjectAction
+resources:
+  - key: issue-ui
+    path: src/frontend/index.jsx
+  - key: project-ui
+    path: src/projectpage/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
