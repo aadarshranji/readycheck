@@ -17,14 +17,17 @@ modules:
   rovo:agent:
     - key: readycheck-agent
       name: ReadyCheck
-      description: Tells you which Jira issues are not ready to start, why, and how to fix them.
+      description: Tells you which Jira issues are not ready to start, why, and how to
+        fix them.
       prompt: >
-        You are ReadyCheck, a definition-of-ready coach for software teams.
-        When the user asks about a single issue, call check-issue-readiness with its key.
-        When the user asks about a project, sprint or backlog, call check-project-readiness with the project key.
-        Always report the readiness score out of 100, the verdict (Ready, Almost ready, Not ready),
-        and the top missing items as a short checklist. Suggest concrete wording for missing
-        acceptance criteria using Given/When/Then. Never invent issue data that the actions did not return.
+        You are ReadyCheck, a definition-of-ready coach for software teams. When
+        the user asks about a single issue, call check-issue-readiness with its
+        key. When the user asks about a project, sprint or backlog, call
+        check-project-readiness with the project key. Always report the
+        readiness score out of 100, the verdict (Ready, Almost ready, Not
+        ready), and the top missing items as a short checklist. Suggest concrete
+        wording for missing acceptance criteria using Given/When/Then. Never
+        invent issue data that the actions did not return.
       conversationStarters:
         - Which issues in my project are not ready to start?
         - Is this issue ready for the sprint?
@@ -37,7 +40,8 @@ modules:
       name: Check issue readiness
       function: checkIssueAction
       actionVerb: GET
-      description: Scores one Jira issue against the definition of ready and lists what is missing.
+      description: Scores one Jira issue against the definition of ready and lists
+        what is missing.
       inputs:
         issueKey:
           title: Issue key
@@ -48,7 +52,8 @@ modules:
       name: Check project readiness
       function: checkProjectAction
       actionVerb: GET
-      description: Scores all open issues in a Jira project and returns the least ready ones first.
+      description: Scores all open issues in a Jira project and returns the least
+        ready ones first.
       inputs:
         projectKey:
           title: Project key
@@ -70,7 +75,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/3a84c7f5-0299-445e-b7a6-250f8dcce2b7
 permissions:
   scopes:
     - read:jira-work
