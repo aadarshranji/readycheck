@@ -32,7 +32,7 @@ const App = () => {
 
   return (
     <Stack space="space.300">
-      <Heading as="h2">ReadyCheck: {data.projectKey}</Heading>
+      <Heading as="h2">Backlog readiness for {data.projectKey}</Heading>
       <Inline space="space.200">
         <Stat label="Open issues" value={String(s.total)} />
         <Stat label="Ready to start" value={`${s.ready}/${s.total}`} />
