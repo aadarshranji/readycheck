@@ -41,6 +41,8 @@ function normalize(raw, spField, remoteLinkCount = 0) {
     links,
     remoteLinkCount,
     subtaskCount: (f.subtasks || []).length,
+    // false when the site has no story point field and no original estimate set anywhere
+    estimateSupported: !!spField || f.timeoriginalestimate !== undefined && f.timeoriginalestimate !== null,
   };
 }
 
